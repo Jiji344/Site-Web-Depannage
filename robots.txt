@@ -1,0 +1,25 @@
+# Robots.txt pour Dépannage & Carrosserie Montpellier
+
+User-agent: *
+Allow: /
+
+# Bloquer les fichiers sensibles
+Disallow: /cgi-bin/
+Disallow: /tmp/
+Disallow: /.git/
+
+# Sitemap (à remplacer par votre URL)
+Sitemap: https://www.votredomaine.com/sitemap.xml
+
+# Optimisation pour les moteurs de recherche
+# Google
+User-agent: Googlebot
+Allow: /
+
+# Bing
+User-agent: Bingbot
+Allow: /
+
+# Crawl-delay (optionnel)
+Crawl-delay: 10
+
