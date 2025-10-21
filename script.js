@@ -51,12 +51,12 @@ function initHeaderScroll() {
         const currentScroll = window.pageYOffset;
 
         if (currentScroll > 50) {
-            navbar.style.padding = '0.5rem 0';
-            header.style.background = 'rgba(0, 0, 0, 0.7)';
-            header.style.boxShadow = '0 8px 30px rgba(0, 0, 0, 0.4)';
-        } else {
             navbar.style.padding = '0.75rem 0';
             header.style.background = 'rgba(0, 0, 0, 0.5)';
+            header.style.boxShadow = '0 8px 30px rgba(0, 0, 0, 0.4)';
+        } else {
+            navbar.style.padding = '1.25rem 0';
+            header.style.background = 'rgba(0, 0, 0, 0.3)';
             header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.2)';
         }
 
@@ -115,7 +115,7 @@ function initScrollAnimations() {
 
     // Observer les éléments à animer
     const elementsToAnimate = document.querySelectorAll(
-        '.section-title, .section-title-underline, .about-card, .about-image, .contact-form, .contact-info'
+        '.section-title, .section-title-underline, .about-card, .service-card, .about-image, .contact-form, .contact-info'
     );
 
     elementsToAnimate.forEach(element => {

@@ -1,4 +1,16 @@
 /* ========================================
+   Police Personnalisée
+   ======================================== */
+
+@font-face {
+    font-family: 'PoliceCustom';
+    src: url('asset/Police.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ========================================
    Variables CSS et Reset
    ======================================== */
 
@@ -102,9 +114,9 @@ ul {
     left: 0;
     right: 0;
     z-index: 1000;
-    backdrop-filter: blur(25px) saturate(150%);
-    -webkit-backdrop-filter: blur(25px) saturate(150%);
-    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    background: rgba(0, 0, 0, 0.3);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     transition: all 0.3s ease;
@@ -202,7 +214,7 @@ ul {
 
 /* Navbar - Plus affinée */
 .navbar {
-    padding: 0.75rem 0;
+    padding: 1.25rem 0;
     position: relative;
     z-index: 10;
 }
@@ -417,7 +429,8 @@ ul {
 }
 
 .hero-title {
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-family: 'PoliceCustom', var(--font-primary);
+    font-size: clamp(2rem, 5vw, 3.5rem);
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: var(--spacing-md);
@@ -666,6 +679,65 @@ ul {
     line-height: 1.8;
 }
 
+/* Uniformisation visuelle des icônes SVG */
+.about-card .card-icon svg,
+.service-card .card-icon svg {
+    filter: drop-shadow(0 0 0.5px currentColor);
+}
+
+.about-card .card-icon svg path,
+.service-card .card-icon svg path {
+    stroke: currentColor;
+    stroke-width: 0.3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    paint-order: stroke fill;
+    vector-effect: non-scaling-stroke;
+}
+
+/* Réduction spécifique pour l'icône Dépannage Rapide */
+.about-card:nth-child(1) .card-icon svg {
+    transform: scale(0.85);
+}
+
+/* Affinement pour l'icône Carrosserie Professionnelle */
+.about-card:nth-child(2) .card-icon svg path {
+    stroke-width: 0.05;
+}
+
+.about-card:nth-child(2) .card-icon svg {
+    filter: drop-shadow(0 0 0.1px currentColor);
+}
+
+/* Affinement pour l'icône Expertise Reconnue */
+.about-card:nth-child(3) .card-icon svg path {
+    stroke-width: 0;
+}
+
+.about-card:nth-child(3) .card-icon svg {
+    filter: none;
+    transform: scale(1.1) translateY(10px);
+}
+
+/* Réduction spécifique pour Transport & Convoyage */
+.service-card:nth-child(1) .card-icon svg path {
+    stroke-width: 0.05;
+}
+
+.service-card:nth-child(1) .card-icon svg {
+    filter: drop-shadow(0 0 0.1px currentColor);
+}
+
+/* Réduction spécifique pour l'icône Remorquage */
+.service-card:nth-child(3) .card-icon svg path {
+    stroke-width: 0.05;
+}
+
+.service-card:nth-child(3) .card-icon svg {
+    filter: drop-shadow(0 0 0.1px currentColor);
+    transform: scale(0.85);
+}
+
 .about-details {
     display: block;
     margin-top: var(--spacing-lg);
@@ -689,6 +761,60 @@ ul {
     color: var(--color-text-secondary);
     line-height: 1.8;
     margin-bottom: var(--spacing-sm);
+}
+
+/* Nouvelle grille de services */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+    position: relative;
+    z-index: 2;
+}
+
+.service-card {
+    background: var(--color-dark-tertiary);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    border: 1px solid rgba(59, 130, 246, 0.1);
+    transition: all var(--transition-normal);
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.service-card.visible {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.service-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.service-card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--color-blue-accent);
+    box-shadow: 0 20px 60px rgba(37, 99, 235, 0.2);
+}
+
+.service-card .card-icon {
+    color: var(--color-blue-neon);
+    margin-bottom: var(--spacing-sm);
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-white);
+}
+
+.service-card p {
+    color: var(--color-text-secondary);
+    line-height: 1.8;
 }
 
 /* ========================================
@@ -1280,11 +1406,11 @@ ul {
     .hero-image-mobile {
         display: block;
         position: relative;
-        width: 60%;
-        max-width: 300px;
+        width: 85%;
+        max-width: 450px;
         height: auto;
         margin: var(--spacing-sm) auto 0;
-        opacity: 0.6;
+        opacity: 0.8;
         z-index: 1;
         order: 10;
     }
