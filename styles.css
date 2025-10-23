@@ -738,6 +738,121 @@ ul {
     transform: scale(0.85);
 }
 
+/* Section Vos Avis */
+.reviews-section {
+    padding: var(--spacing-xl) 0;
+    background: linear-gradient(135deg, var(--color-dark-primary) 0%, var(--color-dark-secondary) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.reviews-section .section-title {
+    text-align: center;
+}
+
+.reviews-section .section-subtitle {
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+.reviews-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    margin-top: var(--spacing-lg);
+}
+
+.reviews-track {
+    display: flex;
+    animation: scroll-reviews 30s linear infinite;
+    gap: var(--spacing-md);
+    width: fit-content;
+}
+
+.review-card {
+    background: var(--color-dark-tertiary);
+    border: 1px solid rgba(59, 130, 246, 0.1);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-lg);
+    min-width: 300px;
+    max-width: 350px;
+    flex-shrink: 0;
+    transition: all var(--transition-normal);
+    position: relative;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.review-card:hover {
+    border-color: var(--color-blue-accent);
+    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+}
+
+.review-stars {
+    color: #ffd700;
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.review-text {
+    color: var(--color-white);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: var(--spacing-md);
+    font-style: italic;
+}
+
+.review-author {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.review-author strong {
+    color: var(--color-blue-neon);
+    font-size: 1rem;
+}
+
+.review-date {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Animation de défilement */
+@keyframes scroll-reviews {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Pause au survol */
+.reviews-container:hover .reviews-track {
+    animation-play-state: paused;
+}
+
+/* Responsive pour les avis */
+@media (max-width: 768px) {
+    .review-card {
+        min-width: 280px;
+        max-width: 300px;
+        padding: var(--spacing-md);
+    }
+    
+    .reviews-track {
+        gap: var(--spacing-sm);
+    }
+    
+    .review-text {
+        font-size: 0.95rem;
+    }
+}
+
 .about-details {
     display: block;
     margin-top: var(--spacing-lg);

@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initFormValidation();
     initSmoothScroll();
     initHeaderScroll();
+    initReviewsScroll();
 });
 
 // ========================================
@@ -378,6 +379,39 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('mousedown', () => {
     document.body.classList.remove('keyboard-navigation');
 });
+
+// ========================================
+// Gestion des avis défilants
+// ========================================
+
+function initReviewsScroll() {
+    const reviewsTrack = document.querySelector('.reviews-track');
+    if (!reviewsTrack) return;
+
+    // Dupliquer les avis pour l'effet infini
+    const reviewCards = reviewsTrack.querySelectorAll('.review-card');
+    const originalCards = Array.from(reviewCards).slice(0, 6); // Prendre les 6 premiers (non dupliqués)
+    
+    // Ajouter les cartes dupliquées si elles n'existent pas déjà
+    if (reviewCards.length <= 6) {
+        originalCards.forEach(card => {
+            const clonedCard = card.cloneNode(true);
+            reviewsTrack.appendChild(clonedCard);
+        });
+    }
+
+    // Gestion de la pause au survol
+    const reviewsContainer = document.querySelector('.reviews-container');
+    if (reviewsContainer) {
+        reviewsContainer.addEventListener('mouseenter', () => {
+            reviewsTrack.style.animationPlayState = 'paused';
+        });
+        
+        reviewsContainer.addEventListener('mouseleave', () => {
+            reviewsTrack.style.animationPlayState = 'running';
+        });
+    }
+}
 
 // ========================================
 // Easter Egg: Console Message
